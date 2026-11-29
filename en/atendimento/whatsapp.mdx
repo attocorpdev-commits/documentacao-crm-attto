@@ -158,6 +158,7 @@ You can send images, videos, PDFs, Office documents or compressed files. The siz
 
 - **Quick reply**: inserts a ready-made message. See [Quick replies](/en/atendimento/respostas-rapidas).
 - **Fix with AI**: corrects the text you typed. The corrected text goes back to the message field. Review it before sending.
+- **Reply with AI**: the AI writes a reply to the customer's last message and puts it in the message field. See [Reply with AI](#reply-with-ai).
 - **Send template**: appears only in Official WhatsApp (Meta) conversations. Sends a message approved by Meta.
 
 <Warning>
@@ -198,6 +199,7 @@ When you click **Edit**, the **Editing message** notice appears above the messag
 The **More options** button (three dots) has other actions:
 
 - **Message info**: shows direction, date, status and type.
+- **Reply with AI**: shows on messages received from the customer. The AI writes a reply to that message and puts it in the message field. See [Reply with AI](#reply-with-ai).
 - **Copy**: copies the text.
 - **Forward**: sends the message to other conversations. Select the conversations and click **Forward**.
 - **Pin**: keeps the message at the top of the conversation. Click it at the top to go back to the message.
@@ -221,6 +223,47 @@ Click the **Search in conversation** magnifying glass at the top of the conversa
 <Note>
   On narrow screens, such as phones, search, the queue and **Apagar contato** (delete contact) are in the three-dot button (**More conversation actions**) at the top of the conversation.
 </Note>
+
+## Reply with AI
+
+The AI writes a ready reply to the customer's message and puts it in the message field. It **never sends on its own**: you review it, adjust it if you want and send it.
+
+<Steps>
+  <Step title="Choose what to reply to">
+    To reply to a specific message, open **More options** (three dots) on the customer's message and click **Reply with AI**. To reply to the customer's last message, click the **\+** button (**Attachments and actions**) and then **Reply with AI**.
+  </Step>
+  <Step title="Wait a few seconds">
+    **Generating reply with AI...** appears above the message field. To give up, click **Cancel**.
+  </Step>
+  <Step title="Review and send">
+    When **Suggested reply** shows with **Review before sending.**, the text is already in the field. Adjust what you need and send it like any other message.
+  </Step>
+</Steps>
+
+### What the AI uses to write
+
+- The latest messages in the conversation, including what was said in audio messages.
+- The text of the [AI Agent](/en/ia/agente-ia) linked to the conversation's channel, when it is active. This way the reply follows the tone and the information you taught your AI.
+
+With no agent on the channel, the AI replies based on the conversation only. It does not make up prices or products: when it does not know, it asks the customer a question or says it will check.
+
+### Rules
+
+- **Does the field already have text?** The CRM asks before replacing it. Choose **Replace** to use the AI reply or **Keep my text** to keep what you wrote.
+- **One reply at a time.** If you switch conversations before the reply arrives, it is discarded and **Reply discarded: the conversation changed.** appears.
+- **Customer messages only.** The option does not show on messages sent by your company, on reactions or on deleted messages.
+- **Official WhatsApp (Meta):** when the 24-hour window is closed, the option is unavailable, just like the message field. See [24-hour window](/en/atendimento/janela-24h).
+- **It does not use your AI conversations.** There is a daily limit: **200 replies per company** and **60 per person**. Cancelling a reply does not give that use back for the day.
+
+### Messages you may see
+
+| Message | What it means |
+| --- | --- |
+| **The company's daily limit of AI replies was reached. Try again tomorrow.** | The team has already used the 200 replies for the day. |
+| **You have reached your daily limit of AI replies. Try again tomorrow.** | You have already used your 60 replies for the day. |
+| **There is no customer message to reply to.** | The conversation has no message received from the customer yet. |
+| **Your company's access is blocked. Update your plan to use AI replies.** | The company's plan is blocked. See [Plans and billing](/en/conta/planos). |
+| **Could not write the reply right now. Please try again.** | A temporary failure. Try again in a moment. |
 
 ## Assign or transfer a conversation
 
