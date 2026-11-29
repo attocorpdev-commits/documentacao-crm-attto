@@ -158,6 +158,7 @@ Você pode enviar imagem, vídeo, PDF, documento do Office ou arquivo compactado
 
 - **Resposta rápida**: insere uma mensagem pronta. Veja [Respostas rápidas](/atendimento/respostas-rapidas).
 - **Corrigir com IA**: corrige o texto que você digitou. O texto corrigido volta para o campo de mensagem. Revise antes de enviar.
+- **Responder com IA**: a IA escreve uma resposta para a última mensagem do cliente e coloca no campo de mensagem. Veja [Responder com IA](#responder-com-ia).
 - **Enviar template**: aparece só nas conversas do WhatsApp Oficial (Meta). Envia uma mensagem aprovada pela Meta.
 
 <Warning>
@@ -198,6 +199,7 @@ Ao clicar em **Editar**, aparece o aviso **Editando mensagem** acima do campo de
 O botão **Mais opções** (três pontos) traz outras ações:
 
 - **Dados da mensagem**: mostra direção, data, status e tipo.
+- **Responder com IA**: aparece nas mensagens recebidas do cliente. A IA escreve uma resposta para aquela mensagem e coloca no campo de mensagem. Veja [Responder com IA](#responder-com-ia).
 - **Copiar**: copia o texto.
 - **Encaminhar**: envia a mensagem para outras conversas. Marque as conversas e clique em **Encaminhar**.
 - **Fixar**: prende a mensagem no topo da conversa. Clique nela no topo para voltar até a mensagem.
@@ -221,6 +223,47 @@ Clique na lupa **Buscar na conversa**, no topo da conversa. Digite o termo e use
 <Note>
   Em telas estreitas, como no celular, a busca, a fila e **Apagar contato** ficam no botão de três pontos (**Mais ações da conversa**), no topo da conversa.
 </Note>
+
+## Responder com IA
+
+A IA escreve uma resposta pronta para a mensagem do cliente e coloca no campo de mensagem. Ela **nunca envia sozinha**: você revisa, ajusta se quiser e envia.
+
+<Steps>
+  <Step title="Escolha o que responder">
+    Para responder uma mensagem específica, abra **Mais opções** (três pontos) na mensagem do cliente e clique em **Responder com IA**. Para responder a última mensagem do cliente, clique no botão **\+** (**Anexos e ações**) e depois em **Responder com IA**.
+  </Step>
+  <Step title="Aguarde alguns segundos">
+    Acima do campo de mensagem aparece **Gerando resposta com IA...**. Para desistir, clique em **Cancelar**.
+  </Step>
+  <Step title="Revise e envie">
+    Quando aparecer **Resposta sugerida** com **Revise antes de enviar.**, o texto já está no campo. Ajuste o que precisar e envie como uma mensagem normal.
+  </Step>
+</Steps>
+
+### O que a IA usa para escrever
+
+- As últimas mensagens da conversa, inclusive o que foi falado nos áudios.
+- O texto do [Agente IA](/ia/agente-ia) ligado ao canal da conversa, quando ele está ativo. Assim a resposta segue o tom e as informações que você ensinou à sua IA.
+
+Sem agente no canal, a IA responde só com base na conversa. Ela não inventa preço nem produto: quando não sabe, faz uma pergunta ao cliente ou diz que vai verificar.
+
+### Regras
+
+- **O campo já tem texto?** O CRM pergunta antes de trocar. Escolha **Substituir** para usar a resposta da IA ou **Manter meu texto** para ficar com o que você escreveu.
+- **Uma resposta por vez.** Se você trocar de conversa antes de a resposta chegar, ela é descartada e aparece **Resposta descartada: a conversa mudou.**
+- **Só mensagens do cliente.** A opção não aparece em mensagens enviadas pela sua empresa, em reações nem em mensagens apagadas.
+- **WhatsApp Oficial (Meta):** com a janela de 24 horas fechada, a opção fica indisponível, assim como o campo de mensagem. Veja [Janela de 24 horas](/atendimento/janela-24h).
+- **Não gasta as suas conversas de IA.** O uso tem um limite por dia: **200 respostas por empresa** e **60 por pessoa**. Cancelar uma resposta não devolve o uso daquele dia.
+
+### Mensagens que podem aparecer
+
+| Mensagem | O que significa |
+| --- | --- |
+| **Limite diário de respostas com IA da empresa atingido. Tente amanhã.** | A equipe já usou as 200 respostas do dia. |
+| **Você atingiu o seu limite diário de respostas com IA. Tente amanhã.** | Você já usou as suas 60 respostas do dia. |
+| **Não há mensagem do cliente para responder.** | A conversa ainda não tem mensagem recebida do cliente. |
+| **O acesso da sua empresa está bloqueado. Regularize o plano para usar a resposta com IA.** | O plano da empresa está bloqueado. Veja [Planos e cobrança](/conta/planos). |
+| **Não foi possível gerar a resposta agora. Tente novamente.** | Falha passageira. Tente de novo em instantes. |
 
 ## Atribuir ou transferir uma conversa
 
