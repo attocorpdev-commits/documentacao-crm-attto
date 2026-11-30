@@ -5,7 +5,7 @@ description: "Conecte assistentes de IA e automações ao CRM pelo Model Context
 icon: "plug"
 ---
 
-O MCP (Model Context Protocol) é um jeito padrão de ligar um assistente de IA a outro sistema. Com ele, você conversa com a IA de sua preferência e ela consulta o CRM por você: busca leads, resume o funil, lê uma conversa, lista a agenda.
+O MCP (Model Context Protocol) é um jeito padrão de ligar um assistente de IA a outro sistema. Com ele, você conversa com a IA de sua preferência e ela consulta o CRM por você: busca leads, resume o funil, lê uma conversa, lista a agenda, monta relatórios de mensagens, do funil e da equipe e busca palavras nas conversas.
 
 Se você liberar, a IA também pode organizar dados: criar e editar leads, marcar um lead como ganho ou perdido, colocar tags, anotar, criar, concluir e editar tarefas, criar e remarcar agendamentos e cuidar dos negócios do lead em outros funis. Ela também pode ler o prompt do seu [Agente IA](/ia/agente-ia) e propor um rascunho de prompt, que só entra no ar quando você revisa e ativa na tela do agente. O MCP do CRM **nunca apaga nada e nunca envia mensagem** para os seus clientes.
 
@@ -150,8 +150,12 @@ A IA vê só o que o membro vê no CRM:
 | Atividades | Só as dele. |
 | Agenda | Só se ele tiver a página **Agenda** liberada. |
 | Telefones | Escondidos quando a empresa mostra para o membro só o nome do contato. |
+| Relatórios | Só com a página **Dashboard** liberada (funil e origem dos leads também com a página **Pipeline**), contando só os canais dele. Membro sem canal recebe tudo zerado. Disparos e respostas da IA de hoje valem para a empresa inteira, como na tela. |
+| Relatório por responsável | Só a própria linha. |
+| Relatório semanal | Só com a página **Relatório Semanal** liberada. |
+| Busca e transcrições | Só nas conversas que ele vê. |
 
-Com a chave de membro, a IA tem só estas ferramentas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments` e `list_activities`. Em `get_account_context`, o membro não vê a equipe nem o plano. As ferramentas da empresa (equipe, cobranças, disparos, agentes de IA e prompts, templates, histórico de etapas e falhas de envio) não aparecem para o membro.
+Com a chave de membro, a IA tem só estas ferramentas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments`, `list_activities`, `report_messages`, `report_funnel`, `report_lead_sources`, `report_by_assignee`, `report_first_response`, `get_weekly_report`, `search_messages`, `get_audio_transcripts` e `get_usage_guide`. Em `get_account_context`, o membro não vê a equipe nem o plano. As ferramentas da empresa (equipe, cobranças, disparos, agentes de IA e prompts, templates, histórico de etapas, falhas de envio, fila do gestor e métricas da IA) não aparecem para o membro.
 
 ## O que a IA pode ler
 
@@ -183,7 +187,32 @@ Com uma chave de dono ou de gerente, a IA tem estas ferramentas de consulta:
 | `stage_history` | Mostra as mudanças de etapa dos leads, das mais recentes para as mais antigas. |
 | `list_send_failures` | Lista as falhas de envio de mensagens. |
 
-São 23 ferramentas de consulta. As listas vêm em páginas de até 100 itens. A IA pede a próxima página quando precisa.
+### Relatórios, busca e guia de uso
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `report_messages` | Volume de mensagens no período: enviadas, recebidas, série por dia ou por hora e mensagens de hoje, com filtro de canal. Mostra também os disparos e as respostas da IA de hoje, que valem para a empresa inteira. |
+| `report_funnel` | Funil no período, com a mesma regra do **Dashboard**: leads criados por etapa, convertidos, perdidos, taxa de conversão, estoque atual por etapa e mudanças de etapa. |
+| `report_lead_sources` | De onde vieram os leads do período: por origem (webhook, importação, campanha, manual, API), por anúncio de clique para WhatsApp e por canal, com convertidos e taxa. |
+| `report_by_assignee` | Resultado por responsável: leads criados, convertidos e perdidos, mudanças de etapa feitas pela pessoa e conversas abertas e aguardando resposta. Exige o plano com a **Área do Gestor** (Prime ou Ultra). |
+| `report_first_response` | Tempo da primeira resposta: média, mediana, os 10% mais lentos, quanto foi respondido em até 5 minutos e em até 1 hora e os contatos sem resposta, no total, por canal e por dia. |
+| `manager_queue` | Fila ao vivo da **Área do Gestor**: conversas abertas, na fila, aguardando, em longa espera e sem atribuição, por atendente e por etapa, com a lista das conversas esperando, das mais antigas para as mais novas. Exige o plano com a Área do Gestor. Só chave de dono ou gerente. |
+| `get_weekly_report` | Lê os relatórios semanais já gerados: dinheiro parado, funil da semana, saúde do atendimento e contagens. Não gera relatório novo nem manda e-mail. Exige o relatório semanal no plano. |
+| `ai_metrics` | Métricas da IA no período: execuções, erros, tempo de resposta, contatos atendidos, passagens para humano, falhas de envio e créditos, por canal e por agente. Só chave de dono ou gerente. |
+| `search_messages` | Busca uma palavra no texto e nas transcrições de áudio das mensagens do WhatsApp e devolve trechos curtos de cada conversa encontrada. O período padrão é 30 dias. |
+| `get_audio_transcripts` | Lê só as transcrições de áudio de uma conversa, da mais recente para a mais antiga. |
+| `get_usage_guide` | Guia de uso do MCP, sem consultar dados: como usar, glossário, limites e roteiros prontos. |
+
+Regras destas ferramentas:
+
+- **Período em dias de Brasília.** O padrão é a última semana até hoje. Os relatórios vão até 92 dias (31 dias no tempo da primeira resposta) e começam no máximo 400 dias atrás.
+- **Números com até 1 minuto de atraso.** Os relatórios de dono e gerente ficam guardados por até 1 minuto para não pesar o CRM.
+- **Busca com cuidado.** `search_messages` pede uma palavra com pelo menos 3 letras. Com **Mascarar dados pessoais** ligado, ela recusa busca por telefone, e-mail ou CPF. Para encontrar uma conversa pelo número, use `search_conversations_by_phone`.
+- **Transcrição de áudio.** Hoje só o áudio do cliente é transcrito. O servidor avisa a IA para não guardar as transcrições fora do CRM.
+
+O servidor também oferece roteiros prontos (prompts) para os assistentes que mostram esse recurso: resumo do dia, leads parados, funil da semana, conversas sem resposta, origem dos leads e montar follow-up. Quem não mostra esse recurso usa `get_usage_guide`.
+
+São 34 ferramentas de consulta. As listas vêm em páginas de até 100 itens. A IA pede a próxima página quando precisa.
 
 <Note>
   `get_agent_prompt` e `list_prompt_versions` funcionam com chave só de **Leitura**, mas só se quem gerou a chave for o dono da empresa. Chave gerada por gerente recebe a recusa "So chave criada pelo dono da empresa le o prompt da IA". Com **Mascarar dados pessoais** ligado, telefones e e-mails escritos no prompt chegam escondidos para a IA.
@@ -366,8 +395,8 @@ Cada ferramenta da lista tem:
 
 | Risco | Ferramentas | Como nasce |
 | --- | --- | --- |
-| **Baixo** | Todas as consultas, além de `followup_validate`, `followup_simulate`, `complete_activity` e `reopen_activity`. | Ligada |
-| **Médio** | `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` e `followup_duplicate`. | Ligada |
+| **Baixo** | Todas as consultas (menos `search_messages`), além de `followup_validate`, `followup_simulate`, `complete_activity` e `reopen_activity`. | Ligada |
+| **Médio** | `search_messages`, `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` e `followup_duplicate`. | Ligada |
 | **Alto** | `remove_tags`, `move_stage`, `mark_won`, `mark_lost`, `reopen_lead`, `reschedule_appointment`, `archive_deal`, `assign_lead`, `restore_prompt_version`, `followup_pause` e `followup_remove_leads`. | **Desligada** |
 
 <Warning>
