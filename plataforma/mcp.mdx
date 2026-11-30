@@ -7,7 +7,7 @@ icon: "plug"
 
 O MCP (Model Context Protocol) é um jeito padrão de ligar um assistente de IA a outro sistema. Com ele, você conversa com a IA de sua preferência e ela consulta o CRM por você: busca leads, resume o funil, lê uma conversa, lista a agenda.
 
-Se você liberar, a IA também pode organizar dados: criar leads, colocar tags, anotar, criar tarefas e agendamentos. Ela também pode ler o prompt do seu [Agente IA](/ia/agente-ia) e propor um rascunho de prompt, que só entra no ar quando você revisa e ativa na tela do agente. O MCP do CRM **nunca apaga nada e nunca envia mensagem** para os seus clientes.
+Se você liberar, a IA também pode organizar dados: criar e editar leads, marcar um lead como ganho ou perdido, colocar tags, anotar, criar, concluir e editar tarefas, criar e remarcar agendamentos e cuidar dos negócios do lead em outros funis. Ela também pode ler o prompt do seu [Agente IA](/ia/agente-ia) e propor um rascunho de prompt, que só entra no ar quando você revisa e ativa na tela do agente. O MCP do CRM **nunca apaga nada e nunca envia mensagem** para os seus clientes.
 
 ## Quem pode usar
 
@@ -151,7 +151,7 @@ A IA vê só o que o membro vê no CRM:
 | Agenda | Só se ele tiver a página **Agenda** liberada. |
 | Telefones | Escondidos quando a empresa mostra para o membro só o nome do contato. |
 
-Com a chave de membro, a IA tem só estas ferramentas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments` e `list_activities`. As ferramentas da empresa (equipe, cobranças, disparos, agentes de IA e prompts, templates, histórico de etapas e falhas de envio) não aparecem para o membro.
+Com a chave de membro, a IA tem só estas ferramentas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments` e `list_activities`. Em `get_account_context`, o membro não vê a equipe nem o plano. As ferramentas da empresa (equipe, cobranças, disparos, agentes de IA e prompts, templates, histórico de etapas e falhas de envio) não aparecem para o membro.
 
 ## O que a IA pode ler
 
@@ -163,6 +163,8 @@ Com uma chave de dono ou de gerente, a IA tem estas ferramentas de consulta:
 | `list_companies` | Lista as empresas que a chave pode consultar. |
 | `search_leads` | Busca leads por nome, telefone, tag, etapa, funil ou data de alteração. |
 | `get_lead` | Abre um lead: dados, observações, cartões no funil, histórico de etapas e tarefas. |
+| `get_lead_timeline` | Mostra a linha do tempo de um lead, da mais recente para a mais antiga: etapas, tarefas, agendamentos, negócios e conversas. |
+| `get_account_context` | Mostra numa consulta só o contexto da empresa: funis e etapas, canais, equipe, plano e limites, motivos de perda, tipos de tarefa e limites do MCP. |
 | `list_pipelines` | Lista os funis com as etapas e a quantidade de leads. |
 | `funnel_summary` | Resume o funil: quantidade de leads e valor total por etapa. |
 | `list_tags` | Lista as tags com a quantidade de leads e a cor. |
@@ -181,7 +183,7 @@ Com uma chave de dono ou de gerente, a IA tem estas ferramentas de consulta:
 | `stage_history` | Mostra as mudanças de etapa dos leads, das mais recentes para as mais antigas. |
 | `list_send_failures` | Lista as falhas de envio de mensagens. |
 
-São 21 ferramentas de consulta. As listas vêm em páginas de até 100 itens. A IA pede a próxima página quando precisa.
+São 23 ferramentas de consulta. As listas vêm em páginas de até 100 itens. A IA pede a próxima página quando precisa.
 
 <Note>
   `get_agent_prompt` e `list_prompt_versions` funcionam com chave só de **Leitura**, mas só se quem gerou a chave for o dono da empresa. Chave gerada por gerente recebe a recusa "So chave criada pelo dono da empresa le o prompt da IA". Com **Mascarar dados pessoais** ligado, telefones e e-mails escritos no prompt chegam escondidos para a IA.
@@ -198,17 +200,52 @@ Só com uma chave que tenha **Escrita** e só pelo endereço `https://app.attoco
 | `remove_tags` | Tira até 10 tags de um lead. Não apaga o lead. |
 | `move_stage` | Move um lead para outra etapa do funil, do mesmo jeito que na tela do CRM. |
 | `add_note` | Acrescenta uma observação ao lead, com a data e a marca "via MCP". Nunca apaga as observações que já existem. |
-| `create_activity` | Cria uma tarefa de follow-up para um lead. O responsável é quem gerou a chave. |
+| `create_activity` | Cria uma tarefa de follow-up para um lead. O responsável é quem gerou a chave ou outro membro ativo da equipe. |
 | `create_appointment` | Cria um agendamento para um lead na agenda do CRM. Não cria evento no Google. |
 | `save_prompt_draft` | Grava um **rascunho** de prompt para um agente de IA. O rascunho **não entra no ar**: ele espera você revisar e ativar na aba **Personalidade** do agente. Veja [Rascunho do prompt da IA](#rascunho-do-prompt-da-ia). |
 | `restore_prompt_version` | Volta o agente para uma versão anterior do prompt, do histórico. Não serve para rascunhos do MCP, que só são ativados na tela. Nenhuma versão é apagada. |
 | `assign_lead` | Define o responsável pelo lead e pelas conversas dele, entre os membros ativos da equipe. |
 
-São 10 ferramentas de escrita.
+### Leads, tarefas, agenda e negócios
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `update_lead` | Muda o nome, o valor ou o nível de interesse de um lead. Nunca troca o telefone. O nome vale para as conversas do contato, como no **Salvar contato** da tela. |
+| `mark_won` | Marca o lead como **ganho**: move para a etapa de ganho do funil e limpa o motivo de perda. |
+| `mark_lost` | Marca o lead como **perdido**, com um dos motivos de perda do CRM, e move para a etapa de perda do funil. |
+| `reopen_lead` | Reabre um lead ganho ou perdido numa etapa aberta e limpa o motivo de perda. O histórico fica. |
+| `complete_activity` | Marca uma tarefa como feita. |
+| `reopen_activity` | Volta uma tarefa feita ou cancelada para pendente. |
+| `cancel_activity` | Cancela uma tarefa sem apagar. Ela fica em **Canceladas** e pode ser reaberta. |
+| `update_activity` | Edita uma tarefa pendente: descrição, tipo, prazo ou responsável. Descrição com mais de 500 caracteres só se troca pela tela. |
+| `update_appointment` | Troca o título de um agendamento do CRM. |
+| `reschedule_appointment` | Remarca a data e a hora de um agendamento do CRM. Mantém a duração, recusa horário que já passou e confere conflito com a agenda da empresa. |
+| `add_deal` | Coloca o lead em outro funil como negócio (card adicional), com etapa, valor, nota e responsável próprios. |
+| `update_deal` | Muda o valor ou a nota de um negócio. A nota pode ser trocada ou receber texto no fim, mas nota com texto nunca fica vazia. |
+| `move_deal` | Muda a etapa de um negócio dentro do funil dele. |
+| `archive_deal` | Arquiva um negócio. Ele some do Kanban, mas não é apagado. |
+| `unarchive_deal` | Desarquiva um negócio, se o funil e a etapa ainda existirem. |
+
+São 25 ferramentas de escrita no total.
+
+Regras destas ferramentas:
+
+- **Só o dono.** Elas só passam com chave de **Escrita** gerada pelo dono da empresa.
+- **Segundo fator.** Se a empresa exige a verificação em duas etapas, elas e `create_activity` ficam indisponíveis pelo MCP. Faça a mudança pela tela.
+- **Lead sem telefone.** Num lead sem número de telefone, a mudança vale só para aquele lead.
+- **Cópias do mesmo número.** `mark_won`, `mark_lost` e `reopen_lead` mudam todas as cópias do mesmo número na empresa, inclusive em outros funis, do mesmo jeito que na tela.
 
 <Warning>
-  Mudar um lead de etapa com `move_stage` pode avisar a equipe e enviar a conversão para o [Rastreamento Meta](/marketing/rastreamento-meta). Isso acontece fora do CRM e não se desfaz. O próprio servidor orienta a IA a confirmar com você antes.
+  Mudar um lead de etapa com `move_stage`, `mark_won`, `mark_lost` ou `reopen_lead` pode avisar a equipe e enviar a conversão para o [Rastreamento Meta](/marketing/rastreamento-meta). Isso acontece fora do CRM e não se desfaz. O próprio servidor orienta a IA a confirmar com você antes.
 </Warning>
+
+<Warning>
+  `reschedule_appointment` **não avisa o cliente** da nova data, ao contrário da tela. A agenda que a sua IA usa muda na hora. O próprio servidor orienta a IA a confirmar com você antes.
+</Warning>
+
+<Note>
+  `archive_deal` tira o negócio do Kanban e a tela não tem botão para trazer de volta. Para desfazer, peça ao assistente para usar `unarchive_deal`.
+</Note>
 
 <Warning>
   `restore_prompt_version` muda na hora o texto que a IA usa: a partir da próxima mensagem, ela responde aos seus clientes com a versão escolhida. O próprio servidor orienta a IA a confirmar com você antes. A versão que estava ativa continua salva no histórico.
@@ -329,9 +366,9 @@ Cada ferramenta da lista tem:
 
 | Risco | Ferramentas | Como nasce |
 | --- | --- | --- |
-| **Baixo** | Todas as consultas, além de `followup_validate` e `followup_simulate`. | Ligada |
-| **Médio** | `create_lead`, `add_note`, `add_tags`, `create_activity`, `create_appointment`, `save_prompt_draft`, `followup_save_draft` e `followup_duplicate`. | Ligada |
-| **Alto** | `remove_tags`, `move_stage`, `assign_lead`, `restore_prompt_version`, `followup_pause` e `followup_remove_leads`. | **Desligada** |
+| **Baixo** | Todas as consultas, além de `followup_validate`, `followup_simulate`, `complete_activity` e `reopen_activity`. | Ligada |
+| **Médio** | `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` e `followup_duplicate`. | Ligada |
+| **Alto** | `remove_tags`, `move_stage`, `mark_won`, `mark_lost`, `reopen_lead`, `reschedule_appointment`, `archive_deal`, `assign_lead`, `restore_prompt_version`, `followup_pause` e `followup_remove_leads`. | **Desligada** |
 
 <Warning>
   As ferramentas de risco alto nascem **desligadas**, na empresa, nas chaves novas e também nas chaves e conexões que já existem. Ligar uma delas é uma escolha sua. Para voltar atrás de uma vez, use **Desligar todas de risco alto**.
@@ -354,6 +391,7 @@ Nos detalhes de cada chave ou conexão, a tela mostra:
 - **Follow-up só como rascunho.** O MCP nunca liga um fluxo de follow-up. Ligar e **Mandar para mim** ficam só na tela **Follow-up**.
 - **Você controla cada ferramenta.** Desligue qualquer ferramenta para a empresa inteira ou para uma chave só. As de risco alto nascem desligadas. Veja a seção **Permissões por ferramenta**, acima.
 - **Escrita só para o dono.** Mesmo com uma chave de escrita, a mudança só passa se quem gerou a chave ainda for o dono da empresa.
+- **Nada some de vez.** Cancelar tarefa e arquivar negócio se desfazem. Editar troca o valor antigo pelo novo.
 - **Prompt da IA só para o dono.** Ler o prompt e o histórico de versões só funciona com chave gerada pelo dono da empresa. Rascunho de prompt nunca entra no ar sem alguém ativar na tela.
 - **A chave vale só para as empresas escolhidas.** Pedido para outra empresa é recusado.
 - **A chave perde o acesso sozinha** quando expira ou quando quem a gerou deixa de ser dono ou gerente da empresa. A chave de membro também perde o acesso na hora quando a permissão **MCP (assistentes de IA)** é desligada ou quando o membro sai da equipe.
