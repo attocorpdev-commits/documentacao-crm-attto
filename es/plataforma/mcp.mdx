@@ -5,7 +5,7 @@ description: "Conecta asistentes de IA y automatizaciones al CRM por el Model Co
 icon: "plug"
 ---
 
-El MCP (Model Context Protocol) es una forma estándar de conectar un asistente de IA a otro sistema. Con él, conversas con la IA que prefieras y ella consulta el CRM por ti: busca leads, resume el embudo, lee una conversación, lista la agenda.
+El MCP (Model Context Protocol) es una forma estándar de conectar un asistente de IA a otro sistema. Con él, conversas con la IA que prefieras y ella consulta el CRM por ti: busca leads, resume el embudo, lee una conversación, lista la agenda, arma informes de mensajes, del embudo y del equipo y busca palabras en las conversaciones.
 
 Si lo permites, la IA también puede organizar datos: crear y editar leads, marcar un lead como ganado o perdido, poner etiquetas, tomar notas, crear, completar y editar tareas, crear y reprogramar citas y gestionar los negocios del lead en otros embudos. También puede leer el prompt de tu [Agente IA](/es/ia/agente-ia) y proponer un borrador de prompt, que solo entra en línea cuando lo revisas y lo activas en la pantalla del agente. El MCP del CRM **nunca borra nada y nunca envía mensajes** a tus clientes.
 
@@ -150,8 +150,12 @@ La IA ve solo lo que el miembro ve en el CRM:
 | Actividades | Solo las suyas. |
 | Agenda | Solo si tiene la página **Agenda** habilitada. |
 | Teléfonos | Ocultos cuando la empresa le muestra al miembro solo el nombre del contacto. |
+| Informes | Solo con la página **Dashboard** habilitada (embudo y origen de los leads también con la página **Pipeline**), contando solo sus canales. Un miembro sin canal recibe todo en cero. Los envíos y las respuestas de la IA de hoy valen para toda la empresa, como en la pantalla. |
+| Informe por responsable | Solo su propia línea. |
+| Informe semanal | Solo con la página **Relatório Semanal** (informe semanal) habilitada. |
+| Búsqueda y transcripciones | Solo en las conversaciones que él ve. |
 
-Con la clave de miembro, la IA tiene solo estas herramientas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments` y `list_activities`. En `get_account_context`, el miembro no ve el equipo ni el plan. Las herramientas de la empresa (equipo, cobranzas, envíos, agentes de IA y prompts, plantillas, historial de etapas y fallas de envío) no le aparecen al miembro.
+Con la clave de miembro, la IA tiene solo estas herramientas: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments`, `list_activities`, `report_messages`, `report_funnel`, `report_lead_sources`, `report_by_assignee`, `report_first_response`, `get_weekly_report`, `search_messages`, `get_audio_transcripts` y `get_usage_guide`. En `get_account_context`, el miembro no ve el equipo ni el plan. Las herramientas de la empresa (equipo, cobranzas, envíos, agentes de IA y prompts, plantillas, historial de etapas, fallas de envío, cola del gestor y métricas de la IA) no le aparecen al miembro.
 
 ## Qué puede leer la IA
 
@@ -183,7 +187,32 @@ Con una clave de dueño o de gerente, la IA tiene estas herramientas de consulta
 | `stage_history` | Muestra los cambios de etapa de los leads, de los más recientes a los más antiguos. |
 | `list_send_failures` | Lista las fallas de envío de mensajes. |
 
-Son 23 herramientas de consulta. Las listas vienen en páginas de hasta 100 elementos. La IA pide la página siguiente cuando la necesita.
+### Informes, búsqueda y guía de uso
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `report_messages` | Volumen de mensajes en el período: enviados, recibidos, serie por día o por hora y mensajes de hoy, con filtro de canal. También muestra los envíos y las respuestas de la IA de hoy, que valen para toda la empresa. |
+| `report_funnel` | Embudo en el período, con la misma regla del **Dashboard**: leads creados por etapa, convertidos, perdidos, tasa de conversión, stock actual por etapa y cambios de etapa. |
+| `report_lead_sources` | De dónde vinieron los leads del período: por origen (webhook, importación, campaña, manual, API), por anuncio de clic a WhatsApp y por canal, con convertidos y tasa. |
+| `report_by_assignee` | Resultado por responsable: leads creados, convertidos y perdidos, cambios de etapa hechos por la persona y conversaciones abiertas y esperando respuesta. Exige el plan con el **Área del Gestor** (Prime o Ultra). |
+| `report_first_response` | Tiempo de la primera respuesta: promedio, mediana, el 10% más lento, cuánto se respondió en hasta 5 minutos y en hasta 1 hora y los contactos sin respuesta, en total, por canal y por día. |
+| `manager_queue` | Cola en vivo del **Área del Gestor**: conversaciones abiertas, en cola, esperando, en espera larga y sin asignar, por agente y por etapa, con la lista de las conversaciones que esperan, de las más antiguas a las más nuevas. Exige el plan con el Área del Gestor. Solo clave de dueño o gerente. |
+| `get_weekly_report` | Lee los informes semanales ya generados: dinero parado, embudo de la semana, salud de la atención y conteos. No genera un informe nuevo ni envía e-mail. Exige el informe semanal en el plan. |
+| `ai_metrics` | Métricas de la IA en el período: ejecuciones, errores, tiempo de respuesta, contactos atendidos, pases a humano, fallas de envío y créditos, por canal y por agente. Solo clave de dueño o gerente. |
+| `search_messages` | Busca una palabra en el texto y en las transcripciones de audio de los mensajes de WhatsApp y devuelve fragmentos cortos de cada conversación encontrada. El período predeterminado es de 30 días. |
+| `get_audio_transcripts` | Lee solo las transcripciones de audio de una conversación, de la más reciente a la más antigua. |
+| `get_usage_guide` | Guía de uso del MCP, sin consultar datos: cómo usarlo, glosario, límites y guiones listos. |
+
+Reglas de estas herramientas:
+
+- **Período en días de Brasilia.** El predeterminado es la última semana hasta hoy. Los informes llegan hasta 92 días (31 días en el tiempo de la primera respuesta) y empiezan como máximo 400 días atrás.
+- **Números con hasta 1 minuto de atraso.** Los informes de dueño y gerente se guardan hasta 1 minuto para no cargar el CRM.
+- **Búsqueda con cuidado.** `search_messages` pide una palabra de al menos 3 letras. Con **Mascarar dados pessoais** (enmascarar datos personales) encendido, rechaza búsquedas por teléfono, e-mail o CPF. Para encontrar una conversación por el número, usa `search_conversations_by_phone`.
+- **Transcripción de audio.** Hoy solo se transcribe el audio del cliente. El servidor avisa a la IA que no guarde las transcripciones fuera del CRM.
+
+El servidor también ofrece guiones listos (prompts) para los asistentes que muestran este recurso: resumen del día, leads parados, embudo de la semana, conversaciones sin respuesta, origen de los leads y armar seguimiento. Quien no muestra este recurso usa `get_usage_guide`.
+
+Son 34 herramientas de consulta. Las listas vienen en páginas de hasta 100 elementos. La IA pide la página siguiente cuando la necesita.
 
 <Note>
   `get_agent_prompt` y `list_prompt_versions` funcionan con una clave solo de **Leitura** (lectura), pero solo si quien generó la clave es el dueño de la empresa. Una clave generada por un gerente recibe el rechazo "So chave criada pelo dono da empresa le o prompt da IA" (solo una clave creada por el dueño de la empresa lee el prompt de la IA). Con **Mascarar dados pessoais** (enmascarar datos personales) encendido, los teléfonos y e-mails escritos en el prompt le llegan ocultos a la IA.
@@ -366,8 +395,8 @@ Cada herramienta de la lista tiene:
 
 | Riesgo | Herramientas | Cómo nace |
 | --- | --- | --- |
-| **Bajo** | Todas las consultas, además de `followup_validate`, `followup_simulate`, `complete_activity` y `reopen_activity`. | Encendida |
-| **Medio** | `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` y `followup_duplicate`. | Encendida |
+| **Bajo** | Todas las consultas (menos `search_messages`), además de `followup_validate`, `followup_simulate`, `complete_activity` y `reopen_activity`. | Encendida |
+| **Medio** | `search_messages`, `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` y `followup_duplicate`. | Encendida |
 | **Alto** | `remove_tags`, `move_stage`, `mark_won`, `mark_lost`, `reopen_lead`, `reschedule_appointment`, `archive_deal`, `assign_lead`, `restore_prompt_version`, `followup_pause` y `followup_remove_leads`. | **Apagada** |
 
 <Warning>
