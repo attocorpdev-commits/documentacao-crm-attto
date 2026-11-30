@@ -5,7 +5,7 @@ description: "Connect AI assistants and automations to the CRM through the Model
 icon: "plug"
 ---
 
-MCP (Model Context Protocol) is a standard way to link an AI assistant to another system. With it, you chat with the AI of your choice and it looks things up in the CRM for you: finds leads, summarizes the funnel, reads a conversation, lists the calendar.
+MCP (Model Context Protocol) is a standard way to link an AI assistant to another system. With it, you chat with the AI of your choice and it looks things up in the CRM for you: finds leads, summarizes the funnel, reads a conversation, lists the calendar, builds message, funnel and team reports and searches words in conversations.
 
 If you allow it, the AI can also organize data: create and edit leads, mark a lead as won or lost, add tags, write notes, create, complete and edit tasks, create and reschedule appointments and manage the lead's deals in other funnels. It can also read the prompt of your [AI Agent](/en/ia/agente-ia) and propose a prompt draft, which only goes live after you review and activate it on the agent screen. The CRM's MCP **never deletes anything and never sends messages** to your customers.
 
@@ -154,8 +154,12 @@ The AI sees only what the member sees in the CRM:
 | Activities | Only their own. |
 | Calendar | Only if they have the **Calendar** page enabled. |
 | Phone numbers | Hidden when the company shows the member only the contact's name. |
+| Reports | Only with the **Dashboard** page enabled (funnel and lead sources also with the **Pipeline** page), counting only their channels. A member with no channel gets all zeros. Today's broadcasts and AI replies count for the whole company, as on screen. |
+| Report by assignee | Only their own row. |
+| Weekly report | Only with the **Relatório Semanal** (Weekly report) page enabled. |
+| Search and transcripts | Only in the conversations they can see. |
 
-With a member key, the AI only has these tools: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments` and `list_activities`. In `get_account_context`, the member does not see the team or the plan. Company tools (team, billing, broadcasts, AI agents and prompts, templates, stage history and sending failures) do not show up for the member.
+With a member key, the AI only has these tools: `whoami`, `list_companies`, `search_leads`, `get_lead`, `get_lead_timeline`, `get_account_context`, `list_pipelines`, `funnel_summary`, `list_tags`, `list_conversations`, `get_conversation`, `search_conversations_by_phone`, `list_appointments`, `list_activities`, `report_messages`, `report_funnel`, `report_lead_sources`, `report_by_assignee`, `report_first_response`, `get_weekly_report`, `search_messages`, `get_audio_transcripts` and `get_usage_guide`. In `get_account_context`, the member does not see the team or the plan. Company tools (team, billing, broadcasts, AI agents and prompts, templates, stage history, sending failures, manager queue and AI metrics) do not show up for the member.
 
 ## What the AI can read
 
@@ -187,7 +191,32 @@ With an owner or manager key, the AI has these lookup tools:
 | `stage_history` | Shows lead stage changes, newest first. |
 | `list_send_failures` | Lists message sending failures. |
 
-There are 23 lookup tools. Lists come in pages of up to 100 items. The AI asks for the next page when it needs to.
+### Reports, search and usage guide
+
+| Tool | What it does |
+| --- | --- |
+| `report_messages` | Message volume in the period: sent, received, series by day or by hour and today's messages, with a channel filter. Also shows today's broadcasts and AI replies, which count for the whole company. |
+| `report_funnel` | Funnel in the period, with the same rule as the **Dashboard**: leads created per stage, converted, lost, conversion rate, current stock per stage and stage changes. |
+| `report_lead_sources` | Where the period's leads came from: by source (webhook, import, campaign, manual, API), by click-to-WhatsApp ad and by channel, with converted and rate. |
+| `report_by_assignee` | Results per assignee: leads created, converted and lost, stage changes made by the person and open conversations waiting for a reply. Requires the plan with the **Manager Area** (Prime or Ultra). |
+| `report_first_response` | First response time: average, median, the slowest 10%, how much was answered within 5 minutes and within 1 hour and contacts with no reply, in total, per channel and per day. |
+| `manager_queue` | Live queue of the **Manager Area**: open, queued, waiting, long-wait and unassigned conversations, per agent and per stage, with the list of waiting conversations, oldest first. Requires the plan with the Manager Area. Owner or manager key only. |
+| `get_weekly_report` | Reads the weekly reports already generated: idle money, the week's funnel, service health and counts. Does not generate a new report or send email. Requires the weekly report in the plan. |
+| `ai_metrics` | AI metrics in the period: runs, errors, response time, contacts served, handoffs to a human, sending failures and credits, per channel and per agent. Owner or manager key only. |
+| `search_messages` | Searches a word in the text and audio transcripts of WhatsApp messages and returns short snippets of each conversation found. The default period is 30 days. |
+| `get_audio_transcripts` | Reads only the audio transcripts of one conversation, newest first. |
+| `get_usage_guide` | MCP usage guide, without looking up data: how to use it, glossary, limits and ready-made scripts. |
+
+Rules for these tools:
+
+- **Period in Brasília days.** The default is the last week up to today. Reports go up to 92 days (31 days for first response time) and start at most 400 days back.
+- **Numbers up to 1 minute behind.** Owner and manager reports are kept for up to 1 minute so the CRM is not overloaded.
+- **Careful search.** `search_messages` needs a word with at least 3 letters. With **Mascarar dados pessoais** (Mask personal data) on, it refuses searches for a phone, email or CPF. To find a conversation by number, use `search_conversations_by_phone`.
+- **Audio transcripts.** Today only the customer's audio is transcribed. The server tells the AI not to store transcripts outside the CRM.
+
+The server also offers ready-made scripts (prompts) for assistants that show this feature: daily summary, idle leads, the week's funnel, conversations with no reply, lead sources and build follow-up. Assistants without this feature use `get_usage_guide`.
+
+There are 34 lookup tools. Lists come in pages of up to 100 items. The AI asks for the next page when it needs to.
 
 <Note>
   `get_agent_prompt` and `list_prompt_versions` work with a **Leitura** (Read) only key, but only if the person who generated the key is the company owner. A key generated by a manager gets the refusal "So chave criada pelo dono da empresa le o prompt da IA" (only a key created by the company owner reads the AI prompt). With **Mascarar dados pessoais** (Mask personal data) on, phone numbers and emails written in the prompt reach the AI hidden.
@@ -370,8 +399,8 @@ Each tool in the list has:
 
 | Risk | Tools | Starts as |
 | --- | --- | --- |
-| **Low** | All lookups, plus `followup_validate`, `followup_simulate`, `complete_activity` and `reopen_activity`. | On |
-| **Medium** | `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` and `followup_duplicate`. | On |
+| **Low** | All lookups (except `search_messages`), plus `followup_validate`, `followup_simulate`, `complete_activity` and `reopen_activity`. | On |
+| **Medium** | `search_messages`, `create_lead`, `update_lead`, `add_note`, `add_tags`, `create_activity`, `update_activity`, `cancel_activity`, `create_appointment`, `update_appointment`, `add_deal`, `update_deal`, `move_deal`, `unarchive_deal`, `save_prompt_draft`, `followup_save_draft` and `followup_duplicate`. | On |
 | **High** | `remove_tags`, `move_stage`, `mark_won`, `mark_lost`, `reopen_lead`, `reschedule_appointment`, `archive_deal`, `assign_lead`, `restore_prompt_version`, `followup_pause` and `followup_remove_leads`. | **Off** |
 
 <Warning>
