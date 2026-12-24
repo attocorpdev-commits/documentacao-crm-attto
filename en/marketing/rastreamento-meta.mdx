@@ -34,43 +34,164 @@ You can also reach the screen from **Settings**: in the **Channels & Tracking** 
   Takes you straight to the screen. You need to be signed in to your CRM account.
 </Card>
 
+## Setup checklist
+
+At the top of the screen, the **Tracking setup** panel shows what is done and what is missing, with the percentage of steps done. Each missing step has a short sentence and a button that takes you to the right field, to the step by step or to the Pipeline.
+
+| Step | When it is done |
+| --- | --- |
+| **Pixel and sending token saved** | When the pixel and the sending token are saved |
+| **Facebook page ID saved** | When the page ID is saved |
+| **Test passed and tracking on** | When tracking is on (turning it on is only accepted after a passed test) |
+| **At least one stage sends a conversion** | When a Pipeline stage has an event in **Meta conversion:** |
+| **First conversion confirmed by Meta** | When Meta confirms a real conversion. This step is **info only**: it does not count toward the total |
+
+The buttons of the missing steps are **Fill in the pixel**, **Fill in the token**, **Fill in the ID**, **How to get it**, **Go to the test**, **Turn tracking on**, **Go to Pipeline** and **How to test**.
+
+A step is checked on its own when you save, turn tracking on or come back to the screen. When everything is done, the panel closes into one line with **All set: the CRM already notifies Meta.** To see the steps again, click **Show steps**.
+
+<Note>
+  The **Go to Pipeline** button only shows for people who manage the pipelines. For everyone else, the step shows **Ask whoever manages the pipelines to choose the event of a stage.**
+</Note>
+
 ## What you need to have on hand
 
-The two items below come from your ad account, in Meta's Events Manager:
+The items below come from Meta. If someone else manages your ads, ask them.
 
-- **Meta Pixel**: the pixel is the number that identifies your ad account to receive the conversion notices. In Meta, it also shows as Dataset ID.
-- **Conversions API Token**: an access key, generated in Meta, that allows the CRM to send the notices.
+- **Meta Pixel**: the number of the pixel that receives the conversions. In Events Manager it also shows as dataset ID.
+- **Sending token (Conversions API)**: the key that lets the CRM send conversions to your pixel.
+- **Facebook page ID**: the number of the page that runs the ads. Without it, Meta rejects WhatsApp conversions.
+- **Test event code (optional)**: only used to see the tests in Meta's **Test events** tab.
 
-If someone else manages your ads, ask them for these two items.
+Next to each field, the **How to get it** link opens the step by step for that item, with a button that opens the right Meta page and the **Copy instructions** button, to send the step by step to whoever manages the ads. The copied text does not include the token or your company's data.
+
+## How to get each item
+
+{/* REVIEW DATE (owner action, D14): check the steps below in Atto's Meta account, on the test company, and replace this comment with the sentence "Steps checked in Meta on MM/DD/YYYY." */}
+
+Meta screens change often. If something looks different from what is here, follow the same path using the closest names or talk to support.
+
+### Meta Pixel
+
+<Steps>
+  <Step title="Open Events Manager">
+    Go to [Meta Events Manager](https://business.facebook.com/events_manager2) with the account that manages the ads.
+  </Step>
+  <Step title="Choose the pixel">
+    In **Data sources**, click the pixel used in the WhatsApp ads.
+  </Step>
+  <Step title="Copy the number">
+    The number shows under the pixel name (Meta also calls it dataset ID). Copy only the numbers.
+  </Step>
+  <Step title="Paste it in the CRM">
+    Paste it in the **Meta Pixel** field and click **Save**.
+  </Step>
+</Steps>
+
+{/* IMAGE (owner action): screenshot of Events Manager with the pixel selected and the number highlighted, taken in Atto's Meta account and blurred (no pixel ID, page ID, token or customer data). */}
+
+If the company has more than one pixel, use the one linked to the WhatsApp ads.
+
+### Sending token
+
+<Steps>
+  <Step title="Open the pixel">
+    In Events Manager, click the same pixel you used in the **Meta Pixel** field.
+  </Step>
+  <Step title="Go to the Conversions API">
+    Open the **Settings** tab and scroll down to the **Conversions API** section.
+  </Step>
+  <Step title="Create the token">
+    Click **Generate access token** (under **Set up manually**).
+  </Step>
+  <Step title="Paste it in the CRM">
+    Copy the token right away, because Meta shows it only once. Paste it in the **Sending token (Conversions API)** field and click **Save**.
+  </Step>
+</Steps>
+
+{/* IMAGE (owner action): screenshot of the pixel Settings tab with the Generate access token link, in Atto's Meta account, blurred (no token or ID). */}
+
+<Warning>
+  The **Generate access token** link only shows for people with developer or admin permission in the company's business portfolio in Meta. Treat the token like a password: do not publish it or send it to groups.
+</Warning>
+
+### Facebook page ID
+
+<Steps>
+  <Step title="Open the page">
+    On a computer, open on Facebook the page that shows in the ads.
+  </Step>
+  <Step title="See the page transparency">
+    Click **About** and then **Page transparency**. In some accounts, the path is to click the page name.
+  </Step>
+  <Step title="Copy the ID">
+    Copy the page ID number (numbers only).
+  </Step>
+  <Step title="Paste it in the CRM">
+    Paste it in the **Facebook page ID** field and click **Save**.
+  </Step>
+</Steps>
+
+{/* IMAGE (owner action): screenshot of Page transparency showing where the ID is, on Atto's page, blurred (without the number). */}
+
+Another path: in [Meta Business Suite](https://business.facebook.com/latest/settings), open **Settings** > **Accounts** > **Pages** and click the page to see the ID. Do not confuse it with the business portfolio ID, which is a different number.
+
+### Test event code
+
+<Steps>
+  <Step title="Open the pixel">
+    In Events Manager, click the pixel.
+  </Step>
+  <Step title="Open the test events">
+    Open the **Test events** tab.
+  </Step>
+  <Step title="Copy the code">
+    Copy the code shown there (for example, TEST12345).
+  </Step>
+  <Step title="Paste it in the CRM and test">
+    Paste it in the **Test event code (optional)** field, click **Save** and then **Test connection** or **Test real conversion**. Keep the **Test events** tab open to see the test arrive.
+  </Step>
+</Steps>
+
+{/* IMAGE (owner action): screenshot of the Test events tab with the code highlighted, in Atto's Meta account, blurred. */}
 
 ## Connect to Meta
 
 <Steps>
-  <Step title="Fill in the Pixel">
-    In the **Meta Conversions API** panel, paste the number in the **Meta Pixel** field.
+  <Step title="Fill in the pixel">
+    In the **Connection with Meta (Conversions API)** panel, paste the number in the **Meta Pixel** field.
   </Step>
-  <Step title="Paste the access key">
-    In the **Conversions API Token** field, paste the key generated in Meta.
+  <Step title="Fill in the page ID">
+    In the **Facebook page ID** field, paste the number of the page that runs the ads.
+  </Step>
+  <Step title="Paste the sending token">
+    In the **Sending token (Conversions API)** field, paste the token generated in Meta.
   </Step>
   <Step title="Test the connection">
-    Click **Test connection**. If everything is correct, you see the message **Connection tested successfully. You can now turn on tracking.**
+    Click **Test connection**. If everything is correct, you see the message **Token and pixel accepted (this does not prove the conversion). You can now enable tracking.**
   </Step>
   <Step title="Turn on tracking">
-    Turn on the switch in the corner of the panel. The text next to it changes from **Inactive** to **Active**.
+    Turn on the switch in the corner of the panel. The text next to it changes from **Inactive** to **Active**. When you turn it on, the CRM saves everything on the screen.
   </Step>
 </Steps>
 
 <Warning>
-  The CRM only lets you turn it on after a successful test. If you change the Pixel or the access key, test again before turning it on.
+  The CRM only lets you turn it on after a successful test. If you change the pixel or the sending token, test again before turning it on.
 </Warning>
 
 <Note>
-  After testing, the top of the screen shows the notice **This is the result of a connection TEST**. It only refers to the test: no real conversion was sent. When you finish adjusting, click **Clear** to remove this result from the screen.
+  The connection test only checks the token and the pixel. It does not prove that the WhatsApp conversion reaches Meta: for that, use **Test real conversion**.
 </Note>
 
-Once saved, the access key is no longer shown. In its place you see **Token configured**. To replace it, click **Replace**, paste the new key and click **Test connection**. Once the test passes, click **Save**. With tracking active, the CRM only lets you save after a successful test.
+Once saved, the sending token is no longer shown. In its place you see **Token configured**. To replace it, click **Replace**, paste the new token and click **Test connection**. Once the test passes, click **Save**. With tracking active, the CRM only lets you save after a successful test.
 
-While the activation switch is off, the screen says the module is inactive and no conversion is sent.
+While the activation switch is off, the screen says **Tracking is off.** and no conversion is sent.
+
+### Test real conversion
+
+After you save the page ID, the **Test real conversion** button shows up. It sends Meta a test conversion (**Lead submitted**) with the saved test event code, using the company's most recent lead from an ad.
+
+For it to work, the pixel, the sending token, the page ID and the test event code must be saved, and there must be at least one lead that came from an ad with a WhatsApp button. When it works, you see **Meta received a test conversion (Lead submitted). Check the Test events tab in Events Manager.** Wait 30 seconds to repeat the test.
 
 ## Choose which stage sends which event
 
@@ -78,16 +199,16 @@ The connection alone does not send anything. You need to say which Pipeline stag
 
 <Steps>
   <Step title="Open the Pipeline">
-    In the **Map stages → events** panel, click **Go to Pipeline**.
+    In the **Stages that notify Meta** panel, click **Go to Pipeline**.
   </Step>
   <Step title="Open stage editing">
-    Hover over a column title and click the pencil icon, **Edit stages**.
+    Next to the pipeline name, click **Edit stages**. You can also hover over a column title and click the pencil icon.
   </Step>
   <Step title="Choose the stage's event">
     Edit the stage you want. In the **Meta conversion:** field, choose the event it should send.
   </Step>
   <Step title="Choose whether to send a value">
-    If you want, set the value that goes with the conversion: **No value**, **Lead value** or **Appointment price**. When you move the card in the Pipeline, the value is only sent with the **Lead value** option.
+    With **Purchase**, set the value that goes with the conversion: **No value**, **Lead value** or **Appointment price**. When you move the card in the Pipeline, the value is only sent with the **Lead value** option.
   </Step>
   <Step title="Save">
     Click **Save**. The stage now shows a label with the event name.
@@ -99,14 +220,14 @@ The connection alone does not send anything. You need to say which Pipeline stag
 | Option on screen | When to use |
 | --- | --- |
 | **Don't send (CRM only)** | The stage does not notify Meta |
-| **Lead (arrived)** | The lead got in touch |
-| **Contact** | There was a conversation with the lead |
-| **Schedule** | The lead booked a time |
+| **Lead submitted (LeadSubmitted)** | The contact became a real lead (for example, was qualified or booked) |
 | **Purchase** | The lead closed the deal |
 
 <Tip>
   Start simple. Select **Purchase** on the stage where the sale is closed.
 </Tip>
+
+In WhatsApp conversations, Meta only accepts these two events. A stage marked before with Lead, Contact or Schedule shows the label **(not supported)**: edit the stage and choose **Lead submitted** or **Purchase**.
 
 From then on, whenever a lead from an ad enters a marked stage, the CRM sends the conversion. To learn more about stages, see [Pipeline](/en/crm/pipeline).
 
@@ -115,7 +236,8 @@ From then on, whenever a lead from an ad enters a marked stage, the CRM sends th
 The screen shows notices when something needs attention:
 
 - **No stage sends conversions yet.** Tracking is active, but no Pipeline stage has an event chosen. Mark at least one stage.
-- **The last conversion was not sent to Meta.** The last attempt failed. Check the Pixel and the access key and click **Test connection** again. This notice only shows when the failure was on a real conversion.
+- **Facebook page ID is missing.** Without it, Meta rejects WhatsApp conversions. Fill in the field and save.
+- **The last conversion was not sent to Meta.** The last attempt failed. Check the pixel and the sending token and click **Test connection** again. This notice only shows when the failure was on a real conversion.
 - **No conversion has reached Meta yet** or **No conversion has reached Meta in X days** (X is the number of days since the last one). Tracking is on, but Meta has not confirmed any conversion in the last 7 days. When there is an older confirmed conversion, the notice shows **Last confirmed conversion:** with the date and time. Click the help icon next to the title to remember what to check: whether leads are arriving from ads with a WhatsApp button and whether the Pipeline stages have an event chosen.
 - **This is the result of a connection TEST.** The last saved result came from the **Test connection** button, not from a real conversion. That is why it does not show the real health of tracking. Right below it you read **The connection test passed.** or **The connection test failed.** When Meta explains the reason, it shows along with the date and time.
 - **Meta rejected.** The test did not pass. Review the data you pasted. If you need help, open **Technical details (for support)** and send this information to support.
@@ -130,9 +252,9 @@ In **Connections**, the **Conversion Tracking** item shows a green dot when trac
 
 ### See tests inside Meta
 
-The **Test event code (optional)** field lets you follow tests in Meta itself. Copy the code in Events Manager, paste it in this field, click **Test connection** and then **Save**. Test events show in Meta's **Test events** tab.
+The **Test event code (optional)** field lets you follow tests in Meta itself. Copy the code in the **Test events** tab of Events Manager, paste it in this field and click **Save**. Then click **Test connection** or **Test real conversion**: the test shows in Meta's **Test events** tab.
 
-The field opens empty every time you enter the screen. Paste the code again whenever you test.
+The code stays saved with the setup. Real conversions are sent without this code. Meta may change the code: if the test does not show up, copy the current code, paste it again and click **Save**.
 
 ## Frequently asked questions
 
@@ -144,7 +266,7 @@ The field opens empty every time you enter the screen. Paste the code again when
     Check three things: tracking is **Active**, the destination stage has an event in **Meta conversion:** and the lead came from an ad with a WhatsApp button.
   </Accordion>
   <Accordion title="The screen says no conversion reached Meta. What should I check?">
-    Check two things: the Pipeline stages have an event chosen in **Meta conversion:** and the leads that moved forward came from ads with a WhatsApp button. If no ad lead went through these stages in the last few days, the notice is expected and goes away on its own with the next send. If everything is correct and the notice stays, click **Test connection** to check the Pixel and the access key.
+    Check two things: the Pipeline stages have an event chosen in **Meta conversion:** and the leads that moved forward came from ads with a WhatsApp button. If no ad lead went through these stages in the last few days, the notice is expected and goes away on its own with the next send. If everything is correct and the notice stays, click **Test connection** to check the pixel and the sending token.
   </Accordion>
   <Accordion title="The test notice stayed on the screen. Is something wrong with tracking?">
     Not necessarily. This notice shows the result of the last **Test connection**, which does not reflect the real health of tracking. Click **Clear** to remove the notice and keep an eye on the next real sends.
@@ -152,11 +274,14 @@ The field opens empty every time you enter the screen. Paste the code again when
   <Accordion title="I renamed a stage. Does the event still work?">
     Yes. The stage keeps sending the same event. The CRM reminds you to check whether the new name still matches it.
   </Accordion>
-  <Accordion title="Why can't I see the access key I saved?">
+  <Accordion title="Why can't I see the token I saved?">
     For security, it is stored and never shown again. If you need to change it, click **Replace** and paste a new one.
   </Accordion>
+  <Accordion title="Does the Copy instructions button send my token?">
+    No. The copied text only has the step by step, the address of the Meta page and the address of this article. It does not include the token or your company's data.
+  </Accordion>
   <Accordion title="How do I stop sending conversions?">
-    Turn off the activation switch in the **Meta Conversions API** panel. The text changes to **Inactive** and sending stops right away.
+    Turn off the activation switch in the **Connection with Meta (Conversions API)** panel. The text changes to **Inactive** and sending stops right away.
   </Accordion>
 </AccordionGroup>
 
