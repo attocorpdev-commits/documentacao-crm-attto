@@ -15,7 +15,7 @@ keywords:
 O **Follow-up** manda mensagens automáticas para o lead no tempo certo. Você monta um **fluxo** em forma de árvore: o que faz o lead entrar, o que ele recebe, quanto tempo esperar e o que fazer se ele responder ou não.
 
 <Note>
-  O Follow-up está sendo liberado aos poucos. Se ele ainda não aparece para a sua empresa, a tela mostra os planos que incluem o recurso e o botão **Falar com o suporte**.
+  O Follow-up está nos planos **Prime** e **Ultra**. Se o plano da sua empresa não inclui o recurso, a tela mostra que ele é dos planos Prime e Ultra, com os botões **Fazer upgrade agora** e **Falar com o suporte**. Veja [Planos e o que cada um inclui](/primeiros-passos/planos).
 </Note>
 
 ## Quem pode usar
@@ -36,7 +36,7 @@ Para começar, clique em **Novo fluxo**.
 
 ## Como um fluxo funciona
 
-O fluxo começa num **Gatilho**. Abaixo dele, cada **+** abre o menu de blocos. Clique num bloco para abrir a configuração ao lado.
+O fluxo começa num **Gatilho**. Abaixo dele, cada **\+** abre o menu de blocos. Clique num bloco para abrir a configuração ao lado.
 
 Regras da árvore:
 
@@ -123,7 +123,7 @@ Todo fluxo novo começa com as **Regras padrão dos fluxos**:
 - Até 100 entradas por hora.
 - O lead pode voltar a entrar depois de 30 dias.
 - **Para** quando o lead responde, compra, é perdido ou pede para sair.
-- **Pausa** quando um atendente assume a conversa, quando o robô está ativo ou quando o número cai.
+- **Pausa** quando um atendente assume a conversa, quando um robô n8n está ligado no número ou quando o número cai.
 
 Para mudar as regras de um fluxo, abra o **Gatilho** e vá em **Regras deste fluxo**:
 
@@ -162,8 +162,12 @@ Salve o fluxo antes de testar. Enquanto ele é rascunho, nada é enviado.
 
 Se for fora do horário de envio, a janela avisa quando o fluxo começa.
 
+<Info>
+  O Follow-up roda junto com a IA. Com a IA ligada no número, ela continua respondendo os outros leads. Quando um lead responde uma mensagem do Follow-up, a IA pausa só nessa conversa e o time é avisado.
+</Info>
+
 <Warning>
-  O Follow-up não roda junto com robô. Se o número tem a IA ligada, desligue a IA desse número em [Conexões](/conta/conexoes) ou escolha outro número.
+  O Follow-up não roda junto com um robô n8n. Se o número encaminha as conversas para um robô n8n, desligue o robô em [Conexões](/conta/conexoes) ou escolha outro número.
 </Warning>
 
 O fluxo precisa de etapas de **Perdido** e de **Convertido** (ou **Ganho**) no funil, para saber quando parar. Se faltar, use o atalho **Marcar etapas Perdido e Convertido** ou crie as etapas no [Pipeline](/crm/pipeline).
@@ -190,6 +194,7 @@ Abra um fluxo para ver há quanto tempo ele está ligado, quantos leads entraram
 
 - No topo da conversa do WhatsApp, o selo **Follow-up** mostra o fluxo, o bloco atual, a situação e o próximo passo. Por ali você clica em **Abrir fluxo** ou em **Tirar do fluxo**. Ao tirar, os envios que ainda não saíram são cancelados.
 - As mensagens enviadas pelo fluxo levam o selo **Follow-up**, com o nome do fluxo.
+- Quando o lead responde uma mensagem do Follow-up, o responsável pela conversa (ou, sem responsável, quem usa aquele número), o dono e os gerentes recebem o aviso **Lead respondeu o follow-up**, com **Abrir conversa** e **Depois**. Se a IA está ligada no número, a conversa mostra **IA pausada porque o lead respondeu o follow-up. Retome quando quiser.** Para a IA voltar a responder esse lead, use **Retomar IA integrada nesta conversa**, no menu **IA nesta conversa**.
 - Quando o bloco **Atribuir ou avisar** troca o responsável, a faixa da conversa mostra a origem **Follow-up**.
 - O [Dashboard](/gestao/dashboard) mostra quantas mensagens o Follow-up enviou.
 - Os envios do Follow-up não aparecem na lista de [Disparos](/marketing/disparos).
@@ -214,7 +219,7 @@ Abra um fluxo para ver há quanto tempo ele está ligado, quantos leads entraram
 | Envio sem mensagem ou texto longo demais | Ajuste a mensagem. |
 | Sem template aprovado (WhatsApp Oficial) | Escolha um template aprovado na aba **Template reserva**. |
 | Canal desconectado | Reconecte o número em [Conexões](/conta/conexoes). |
-| Robô ligado no número | Desligue a IA do número ou escolha outro. |
+| Robô n8n ligado no número | Desligue o robô em [Conexões](/conta/conexoes) ou escolha outro número. A IA não impede ligar o fluxo. |
 | Funil sem Perdido e Convertido | Crie as etapas ou use **Marcar etapas Perdido e Convertido**. |
 
 ## Páginas relacionadas
@@ -233,6 +238,6 @@ Abra um fluxo para ver há quanto tempo ele está ligado, quantos leads entraram
   </Card>
 
   <Card title="Agente IA" icon="robot" href="/ia/agente-ia">
-    O atendimento automático com IA, que não roda junto com o Follow-up no mesmo número.
+    O atendimento automático com IA, que roda junto com o Follow-up no mesmo número.
   </Card>
 </CardGroup>

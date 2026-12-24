@@ -15,7 +15,7 @@ keywords:
 **Follow-up** sends automatic messages to the lead at the right time. You build a **flow** shaped like a tree: what makes the lead enter, what they receive, how long to wait and what to do if they reply or not.
 
 <Note>
-  Follow-up is being released gradually. If it does not show up for your company yet, the screen shows the plans that include the feature and the **Talk to support** button.
+  Follow-up is included in the **Prime** and **Ultra** plans. If your company's plan does not include it, the screen shows that it is a Prime and Ultra feature, with the **Upgrade now** and **Talk to support** buttons. See [Plans and what each one includes](/en/primeiros-passos/planos).
 </Note>
 
 ## Who can use it
@@ -36,7 +36,7 @@ To get started, click **New flow**.
 
 ## How a flow works
 
-The flow starts at a **Trigger**. Below it, each **+** opens the block menu. Click a block to open its settings on the side.
+The flow starts at a **Trigger**. Below it, each **\+** opens the block menu. Click a block to open its settings on the side.
 
 Tree rules:
 
@@ -123,7 +123,7 @@ Every new flow starts with the **Default flow rules**:
 - Up to 100 entries per hour.
 - The lead can enter again after 30 days.
 - **Stops** when the lead replies, buys, is lost or asks to leave.
-- **Pauses** when an attendant takes over the conversation, when the bot is active or when the number goes down.
+- **Pauses** when an attendant takes over the conversation, when an n8n bot is on for the number or when the number goes down.
 
 To change a flow's rules, open the **Trigger** and go to **Rules for this flow**:
 
@@ -162,8 +162,12 @@ Save the flow before testing. While it is a draft, nothing is sent.
 
 If it is outside sending hours, the window tells you when the flow starts.
 
+<Info>
+  Follow-up runs alongside the AI. With the AI on for the number, it keeps replying to the other leads. When a lead replies to a Follow-up message, the AI pauses only in that conversation and the team is notified.
+</Info>
+
 <Warning>
-  Follow-up does not run alongside a bot. If the number has the AI on, turn off the AI for that number in [Connections](/en/conta/conexoes) or choose another number.
+  Follow-up does not run alongside an n8n bot. If the number forwards chats to an n8n bot, turn off the bot in [Connections](/en/conta/conexoes) or choose another number.
 </Warning>
 
 The flow needs **Lost** and **Converted** (or **Won**) stages in the pipeline, so it knows when to stop. If they are missing, use the **Mark Lost and Converted stages** shortcut or create the stages in the [Pipeline](/en/crm/pipeline).
@@ -190,6 +194,7 @@ Open a flow to see how long it has been on, how many leads entered, how many are
 
 - At the top of the WhatsApp conversation, the **Follow-up** badge shows the flow, the current block, the status and the next step. From there you click **Open flow** or **Remove from flow**. When you remove the lead, sends that have not gone out yet are cancelled.
 - Messages sent by the flow carry the **Follow-up** badge, with the flow's name.
+- When the lead replies to a Follow-up message, the person responsible for the conversation (or, if there is none, the people who use that number), the owner and the managers get the **Lead replied to the follow-up** notice, with **Open conversation** and **Later**. If the AI is on for the number, the conversation shows **AI paused because the lead replied to the follow-up. Resume whenever you want.** To have the AI reply to this lead again, use **Resume integrated AI in this conversation**, in the **AI in this conversation** menu.
 - When the **Assign or notify** block changes the owner, the conversation strip shows the origin **Follow-up**.
 - The [Dashboard](/en/gestao/dashboard) shows how many messages Follow-up sent.
 - Follow-up sends do not appear in the [Broadcasts](/en/marketing/disparos) list.
@@ -214,7 +219,7 @@ Open a flow to see how long it has been on, how many leads entered, how many are
 | Send with no message or text too long | Adjust the message. |
 | No approved template (Official WhatsApp) | Choose an approved template in the **Backup template** tab. |
 | Channel disconnected | Reconnect the number in [Connections](/en/conta/conexoes). |
-| Bot on for the number | Turn off the number's AI or choose another one. |
+| n8n bot on for the number | Turn off the bot in [Connections](/en/conta/conexoes) or choose another number. The AI does not prevent turning on the flow. |
 | Pipeline without Lost and Converted | Create the stages or use **Mark Lost and Converted stages**. |
 
 ## Related pages
@@ -233,6 +238,6 @@ Open a flow to see how long it has been on, how many leads entered, how many are
   </Card>
 
   <Card title="AI Agent" icon="robot" href="/en/ia/agente-ia">
-    Automatic AI service, which does not run alongside Follow-up on the same number.
+    Automatic AI service, which runs alongside Follow-up on the same number.
   </Card>
 </CardGroup>

@@ -15,7 +15,7 @@ keywords:
 El **Follow-up** envía mensajes automáticos al lead en el momento justo. Armas un **flujo** en forma de árbol: qué hace que el lead entre, qué recibe, cuánto tiempo esperar y qué hacer si responde o no.
 
 <Note>
-  El Follow-up se está habilitando de a poco. Si todavía no aparece para tu empresa, la pantalla muestra los planes que incluyen el recurso y el botón **Hablar con soporte**.
+  El Follow-up está en los planes **Prime** y **Ultra**. Si el plan de tu empresa no lo incluye, la pantalla muestra que es un recurso de los planes Prime y Ultra, con los botones **Mejorar plan ahora** y **Hablar con soporte**. Consulta [Planes y lo que incluye cada uno](/es/primeiros-passos/planos).
 </Note>
 
 ## Quién puede usarlo
@@ -36,7 +36,7 @@ Para empezar, haz clic en **Nuevo flujo**.
 
 ## Cómo funciona un flujo
 
-El flujo empieza en un **Disparador**. Debajo de él, cada **+** abre el menú de bloques. Haz clic en un bloque para abrir su configuración al lado.
+El flujo empieza en un **Disparador**. Debajo de él, cada **\+** abre el menú de bloques. Haz clic en un bloque para abrir su configuración al lado.
 
 Reglas del árbol:
 
@@ -123,7 +123,7 @@ Todo flujo nuevo empieza con las **Reglas predeterminadas de los flujos**:
 - Hasta 100 entradas por hora.
 - El lead puede volver a entrar después de 30 días.
 - **Se detiene** cuando el lead responde, compra, se pierde o pide salir.
-- **Se pausa** cuando un asesor toma la conversación, cuando el robot está activo o cuando el número se cae.
+- **Se pausa** cuando un asesor toma la conversación, cuando hay un robot n8n activo en el número o cuando el número se cae.
 
 Para cambiar las reglas de un flujo, abre el **Disparador** y ve a **Reglas de este flujo**:
 
@@ -162,8 +162,12 @@ Guarda el flujo antes de probar. Mientras es borrador, no se envía nada.
 
 Si es fuera del horario de envío, la ventana avisa cuándo empieza el flujo.
 
+<Info>
+  El Follow-up funciona junto con la IA. Con la IA activada en el número, sigue respondiendo a los otros leads. Cuando un lead responde un mensaje del Follow-up, la IA se pausa solo en esa conversación y se avisa al equipo.
+</Info>
+
 <Warning>
-  El Follow-up no funciona junto con un robot. Si el número tiene la IA activada, desactiva la IA de ese número en [Conexiones](/es/conta/conexoes) o elige otro número.
+  El Follow-up no funciona junto con un robot n8n. Si el número envía las conversaciones a un robot n8n, desactiva el robot en [Conexiones](/es/conta/conexoes) o elige otro número.
 </Warning>
 
 El flujo necesita etapas de **Perdido** y de **Convertido** (o **Ganado**) en el embudo, para saber cuándo detenerse. Si faltan, usa el atajo **Marcar etapas Perdido y Convertido** o crea las etapas en el [Pipeline](/es/crm/pipeline).
@@ -190,6 +194,7 @@ Abre un flujo para ver hace cuánto tiempo está activo, cuántos leads entraron
 
 - En la parte superior de la conversación de WhatsApp, la insignia **Follow-up** muestra el flujo, el bloque actual, la situación y el próximo paso. Desde ahí haces clic en **Abrir flujo** o en **Sacar del flujo**. Al sacarlo, los envíos que todavía no salieron se cancelan.
 - Los mensajes enviados por el flujo llevan la insignia **Follow-up**, con el nombre del flujo.
+- Cuando el lead responde un mensaje del Follow-up, el responsable de la conversación (o, si no hay, quien usa ese número), el dueño y los gerentes reciben el aviso **El lead respondió el follow-up**, con **Abrir conversación** y **Después**. Si la IA está activada en el número, la conversación muestra **IA pausada porque el lead respondió el follow-up. Reanúdala cuando quieras.** Para que la IA vuelva a responder a ese lead, usa **Reanudar IA integrada en esta conversación**, en el menú **IA en esta conversación**.
 - Cuando el bloque **Asignar o avisar** cambia el responsable, la franja de la conversación muestra el origen **Follow-up**.
 - El [Dashboard](/es/gestao/dashboard) muestra cuántos mensajes envió el Follow-up.
 - Los envíos del Follow-up no aparecen en la lista de [Difusiones](/es/marketing/disparos).
@@ -214,7 +219,7 @@ Abre un flujo para ver hace cuánto tiempo está activo, cuántos leads entraron
 | Envío sin mensaje o texto demasiado largo | Ajusta el mensaje. |
 | Sin plantilla aprobada (WhatsApp Oficial) | Elige una plantilla aprobada en la pestaña **Template de respaldo**. |
 | Canal desconectado | Vuelve a conectar el número en [Conexiones](/es/conta/conexoes). |
-| Robot activado en el número | Desactiva la IA del número o elige otro. |
+| Robot n8n activado en el número | Desactiva el robot en [Conexiones](/es/conta/conexoes) o elige otro número. La IA no impide activar el flujo. |
 | Embudo sin Perdido y Convertido | Crea las etapas o usa **Marcar etapas Perdido y Convertido**. |
 
 ## Páginas relacionadas
@@ -233,6 +238,6 @@ Abre un flujo para ver hace cuánto tiempo está activo, cuántos leads entraron
   </Card>
 
   <Card title="Agente IA" icon="robot" href="/es/ia/agente-ia">
-    La atención automática con IA, que no funciona junto con el Follow-up en el mismo número.
+    La atención automática con IA, que funciona junto con el Follow-up en el mismo número.
   </Card>
 </CardGroup>
