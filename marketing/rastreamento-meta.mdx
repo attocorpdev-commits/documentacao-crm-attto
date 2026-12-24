@@ -34,43 +34,164 @@ Você também chega à tela por **Configurações**: no grupo **Canais & Rastrea
   Leva direto para a tela. É preciso estar com a sua conta aberta no CRM.
 </Card>
 
+## Lista de configuração
+
+No topo da tela, o quadro **Configuração do rastreio** mostra o que já está pronto e o que falta, com a porcentagem de passos prontos. Cada passo que falta traz uma frase curta e um botão que leva ao campo certo, ao passo a passo ou ao Pipeline.
+
+| Passo | Quando fica pronto |
+| --- | --- |
+| **Pixel e token de envio salvos** | Quando o pixel e o token de envio estão salvos |
+| **ID da página do Facebook salvo** | Quando o ID da página está salvo |
+| **Teste aprovado e rastreio ligado** | Quando o rastreio está ligado (ligar só é aceito depois de um teste aprovado) |
+| **Pelo menos uma etapa envia conversão** | Quando alguma etapa do Pipeline tem evento em **Conversão Meta:** |
+| **Primeira conversão confirmada pela Meta** | Quando a Meta confirma uma conversão de verdade. Este passo é **informativo**: não entra na conta |
+
+Os botões dos passos que faltam são **Preencher o pixel**, **Preencher o token**, **Preencher o ID**, **Como conseguir**, **Ir para o teste**, **Ligar o rastreio**, **Ir para o Pipeline** e **Como testar**.
+
+O passo fica marcado sozinho quando você salva, liga o rastreio ou volta para a tela. Com tudo pronto, o quadro fecha numa linha com **Tudo pronto: o CRM já avisa a Meta.** Para ver os passos de novo, clique em **Ver passos**.
+
+<Note>
+  O botão **Ir para o Pipeline** só aparece para quem gerencia os funis. Para as outras pessoas, o passo mostra **Peça a quem gerencia os funis para escolher o evento de uma etapa.**
+</Note>
+
 ## O que você precisa ter em mãos
 
-Os dois dados abaixo vêm da sua conta de anúncios, no Gerenciador de Eventos da Meta:
+Os dados abaixo vêm da Meta. Se outra pessoa cuida dos seus anúncios, peça a ela.
 
-- **Pixel da Meta**: o pixel é o número que identifica a sua conta de anúncios para receber os avisos de conversão. Na Meta, ele também aparece como Dataset ID.
-- **Token da Conversions API**: uma chave de acesso, gerada na Meta, que autoriza o CRM a enviar os avisos.
+- **Pixel da Meta**: o número do pixel que recebe as conversões. No Gerenciador de Eventos ele também aparece como ID do conjunto de dados (Dataset ID).
+- **Token de envio (API de Conversões)**: a chave que autoriza o CRM a enviar as conversões para o seu pixel.
+- **ID da página do Facebook**: o número da página que roda os anúncios. Sem ele, a Meta recusa as conversões do WhatsApp.
+- **Código de evento de teste (opcional)**: serve só para ver os testes na aba **Eventos de teste** da Meta.
 
-Se outra pessoa cuida dos seus anúncios, peça esses dois dados a ela.
+Ao lado de cada campo, o link **Como conseguir** abre o passo a passo daquele dado, com um botão que abre a página certa da Meta e o botão **Copiar instruções**, para mandar o passo a passo a quem cuida dos anúncios. O texto copiado não leva o token nem dados da sua empresa.
+
+## Como conseguir cada dado
+
+{/* DATA DA CONFERÊNCIA (ação do dono, D14): conferir os passos abaixo na conta Meta da Atto, na empresa de teste, e trocar este comentário pela frase "Passos conferidos na Meta em DD/MM/AAAA." */}
+
+As telas da Meta mudam com frequência. Se algo estiver diferente do que está aqui, siga o mesmo caminho pelos nomes mais parecidos ou fale com o suporte.
+
+### Pixel da Meta
+
+<Steps>
+  <Step title="Abra o Gerenciador de Eventos">
+    Entre no [Gerenciador de Eventos da Meta](https://business.facebook.com/events_manager2) com a conta que cuida dos anúncios.
+  </Step>
+  <Step title="Escolha o pixel">
+    Em **Fontes de dados**, clique no pixel usado nos anúncios de WhatsApp.
+  </Step>
+  <Step title="Copie o número">
+    O número aparece embaixo do nome do pixel (a Meta também chama de ID do conjunto de dados). Copie só os números.
+  </Step>
+  <Step title="Cole no CRM">
+    Cole no campo **Pixel da Meta** e clique em **Salvar**.
+  </Step>
+</Steps>
+
+{/* IMAGEM (ação do dono): print do Gerenciador de Eventos com o pixel selecionado e o número em destaque, tirado na conta Meta da Atto e borrado (sem id de pixel, de página, token nem dado de cliente). */}
+
+Se a empresa tiver mais de um pixel, use o mesmo que está ligado aos anúncios de WhatsApp.
+
+### Token de envio
+
+<Steps>
+  <Step title="Abra o pixel">
+    No Gerenciador de Eventos, clique no mesmo pixel do campo **Pixel da Meta**.
+  </Step>
+  <Step title="Vá até a API de Conversões">
+    Abra a aba **Configurações** e desça até a parte **API de Conversões**.
+  </Step>
+  <Step title="Gere o token">
+    Clique em **Gerar token de acesso** (fica em **Configurar manualmente**).
+  </Step>
+  <Step title="Cole no CRM">
+    Copie o token na hora, porque a Meta mostra uma vez só. Cole no campo **Token de envio (API de Conversões)** e clique em **Salvar**.
+  </Step>
+</Steps>
+
+{/* IMAGEM (ação do dono): print da aba Configurações do pixel com o link Gerar token de acesso, na conta Meta da Atto, borrado (sem token nem id). */}
+
+<Warning>
+  O link **Gerar token de acesso** só aparece para quem tem permissão de desenvolvedor ou de administrador no portfólio da empresa na Meta. Trate o token como uma senha: não publique nem mande em grupo.
+</Warning>
+
+### ID da página do Facebook
+
+<Steps>
+  <Step title="Abra a página">
+    No computador, abra no Facebook a página que aparece nos anúncios.
+  </Step>
+  <Step title="Veja a transparência da página">
+    Clique em **Sobre** e depois em **Transparência da Página**. Em algumas contas, o caminho é clicar no nome da página.
+  </Step>
+  <Step title="Copie o ID">
+    Copie o número do ID da página (só números).
+  </Step>
+  <Step title="Cole no CRM">
+    Cole no campo **ID da página do Facebook** e clique em **Salvar**.
+  </Step>
+</Steps>
+
+{/* IMAGEM (ação do dono): print da Transparência da Página mostrando onde fica o ID, na página da Atto, borrado (sem o número). */}
+
+Outro caminho: no [Meta Business Suite](https://business.facebook.com/latest/settings), abra **Configurações** > **Contas** > **Páginas** e clique na página para ver o ID. Não confunda com o ID do portfólio empresarial, que é outro número.
+
+### Código de evento de teste
+
+<Steps>
+  <Step title="Abra o pixel">
+    No Gerenciador de Eventos, clique no pixel.
+  </Step>
+  <Step title="Abra os eventos de teste">
+    Abra a aba **Eventos de teste**.
+  </Step>
+  <Step title="Copie o código">
+    Copie o código que aparece lá (por exemplo, TEST12345).
+  </Step>
+  <Step title="Cole no CRM e teste">
+    Cole no campo **Código de evento de teste (opcional)**, clique em **Salvar** e depois em **Testar conexão** ou em **Testar conversão real**. Deixe a aba **Eventos de teste** aberta para ver o teste chegar.
+  </Step>
+</Steps>
+
+{/* IMAGEM (ação do dono): print da aba Eventos de teste com o código em destaque, na conta Meta da Atto, borrado. */}
 
 ## Conectar com a Meta
 
 <Steps>
-  <Step title="Preencha o Pixel">
-    No quadro **Conversions API do Meta**, cole o número no campo **Pixel da Meta**.
+  <Step title="Preencha o pixel">
+    No quadro **Conexão com a Meta (API de Conversões)**, cole o número no campo **Pixel da Meta**.
   </Step>
-  <Step title="Cole a chave de acesso">
-    No campo **Token da Conversions API**, cole a chave gerada na Meta.
+  <Step title="Preencha o ID da página">
+    No campo **ID da página do Facebook**, cole o número da página que roda os anúncios.
+  </Step>
+  <Step title="Cole o token de envio">
+    No campo **Token de envio (API de Conversões)**, cole o token gerado na Meta.
   </Step>
   <Step title="Teste a conexão">
-    Clique em **Testar conexão**. Se estiver tudo certo, aparece a mensagem **Conexão testada com sucesso. Você já pode ativar o rastreio.**
+    Clique em **Testar conexão**. Se estiver tudo certo, aparece a mensagem **Token e pixel aceitos (isto não prova a conversão). Você já pode ativar o rastreio.**
   </Step>
   <Step title="Ative o rastreamento">
-    Ligue a chave no canto do quadro. O texto ao lado muda de **Inativo** para **Ativo**.
+    Ligue a chave no canto do quadro. O texto ao lado muda de **Inativo** para **Ativo**. Ao ligar, o CRM salva tudo o que está na tela.
   </Step>
 </Steps>
 
 <Warning>
-  O CRM só deixa ativar depois de um teste com sucesso. Se você mudar o Pixel ou a chave de acesso, teste de novo antes de ativar.
+  O CRM só deixa ativar depois de um teste com sucesso. Se você mudar o pixel ou o token de envio, teste de novo antes de ativar.
 </Warning>
 
 <Note>
-  Depois de testar, o topo da tela mostra o aviso **Este é o resultado de um TESTE de conexão**. Ele fala só do teste: nenhuma conversão de verdade foi enviada. Quando terminar de ajustar, clique em **Limpar** para tirar esse resultado da tela.
+  O teste de conexão confere só o token e o pixel. Ele não prova que a conversão do WhatsApp chega na Meta: para isso, use **Testar conversão real**.
 </Note>
 
-Depois de salva, a chave de acesso não é mais exibida. No lugar dela aparece **Token configurado**. Para substituir, clique em **Trocar**, cole a nova chave e clique em **Testar conexão**. Com o teste aprovado, clique em **Salvar**. Com o rastreamento ativo, o CRM só aceita salvar depois de um teste com sucesso.
+Depois de salvo, o token de envio não é mais exibido. No lugar dele aparece **Token configurado**. Para substituir, clique em **Trocar**, cole o novo token e clique em **Testar conexão**. Com o teste aprovado, clique em **Salvar**. Com o rastreamento ativo, o CRM só aceita salvar depois de um teste com sucesso.
 
-Enquanto a chave de ativação estiver desligada, a tela avisa que o módulo está inativo e nenhuma conversão é enviada.
+Enquanto a chave de ativação estiver desligada, a tela avisa **O rastreio está desligado.** e nenhuma conversão é enviada.
+
+### Testar conversão real
+
+Depois de salvar o ID da página, aparece o botão **Testar conversão real**. Ele manda para a Meta uma conversão de teste (**Lead enviado**) com o código de evento de teste salvo, usando o lead de anúncio mais recente da empresa.
+
+Para funcionar, é preciso ter salvos o pixel, o token de envio, o ID da página e o código de evento de teste, e ter pelo menos um lead que chegou por anúncio com botão de WhatsApp. Quando dá certo, aparece **A Meta recebeu uma conversão de teste (Lead enviado). Confira na aba Eventos de teste do Gerenciador de Eventos.** Espere 30 segundos para repetir o teste.
 
 ## Escolher qual etapa envia qual evento
 
@@ -78,16 +199,16 @@ A conexão sozinha não envia nada. Você precisa dizer quais etapas do Pipeline
 
 <Steps>
   <Step title="Abra o Pipeline">
-    No quadro **Mapear etapas → eventos**, clique em **Ir para o Pipeline**.
+    No quadro **Etapas que avisam a Meta**, clique em **Ir para o Pipeline**.
   </Step>
   <Step title="Abra a edição de etapas">
-    Passe o mouse sobre o título de uma coluna e clique no ícone de lápis, **Editar estágios**.
+    Ao lado do nome do funil, clique em **Editar estágios**. Você também pode passar o mouse sobre o título de uma coluna e clicar no ícone de lápis.
   </Step>
   <Step title="Escolha o evento da etapa">
     Edite a etapa desejada. No campo **Conversão Meta:**, escolha o evento que ela deve enviar.
   </Step>
   <Step title="Escolha se envia valor">
-    Se quiser, defina o valor que acompanha a conversão: **Sem valor**, **Valor do lead** ou **Preço do agendamento**. Ao mover o card no Pipeline, o valor só é enviado com a opção **Valor do lead**.
+    Com **Compra (Purchase)**, defina o valor que acompanha a conversão: **Sem valor**, **Valor do lead** ou **Preço do agendamento**. Ao mover o card no Pipeline, o valor só é enviado com a opção **Valor do lead**.
   </Step>
   <Step title="Salve">
     Clique em **Salvar**. A etapa passa a mostrar uma etiqueta com o nome do evento.
@@ -99,14 +220,14 @@ A conexão sozinha não envia nada. Você precisa dizer quais etapas do Pipeline
 | Opção na tela | Quando usar |
 | --- | --- |
 | **Não enviar (só CRM)** | A etapa não avisa a Meta |
-| **Lead (chegou)** | O lead entrou em contato |
-| **Contato (Contact)** | Houve conversa com o lead |
-| **Agendamento (Schedule)** | O lead marcou um horário |
+| **Lead enviado (LeadSubmitted)** | O contato virou um lead de verdade (por exemplo, foi qualificado ou agendou) |
 | **Compra (Purchase)** | O lead fechou negócio |
 
 <Tip>
   Comece simples. Marque **Compra (Purchase)** na etapa em que a venda é fechada.
 </Tip>
+
+Nas conversas do WhatsApp, a Meta só aceita esses dois eventos. Uma etapa marcada antes com Lead, Contato ou Agendamento aparece com a etiqueta **(não suportado)**: edite a etapa e escolha **Lead enviado** ou **Compra**.
 
 A partir daí, sempre que um lead de anúncio entrar em uma etapa marcada, o CRM envia a conversão. Para saber mais sobre etapas, veja [Pipeline](/crm/pipeline).
 
@@ -115,7 +236,8 @@ A partir daí, sempre que um lead de anúncio entrar em uma etapa marcada, o CRM
 A tela mostra avisos quando algo precisa de atenção:
 
 - **Nenhuma etapa envia conversão ainda.** O rastreamento está ativo, mas nenhuma etapa do Pipeline tem evento escolhido. Marque pelo menos uma etapa.
-- **A última conversão não foi enviada ao Meta.** A última tentativa falhou. Confira o Pixel e a chave de acesso e clique em **Testar conexão** de novo. Esse aviso só aparece quando a falha foi em uma conversão de verdade.
+- **Falta o ID da página do Facebook.** Sem ele, a Meta recusa as conversões do WhatsApp. Preencha o campo e salve.
+- **A última conversão não foi enviada ao Meta.** A última tentativa falhou. Confira o pixel e o token de envio e clique em **Testar conexão** de novo. Esse aviso só aparece quando a falha foi em uma conversão de verdade.
 - **Nenhuma conversão chegou ao Meta ainda** ou **Nenhuma conversão chegou ao Meta há X dias** (o X é o número de dias desde a última). O rastreamento está ligado, mas a Meta não confirmou nenhuma conversão nos últimos 7 dias. Quando existe uma conversão confirmada mais antiga, o aviso mostra **Última conversão confirmada:** com a data e a hora. Clique no ícone de ajuda ao lado do título para lembrar o que conferir: se os leads estão chegando por anúncio com botão de WhatsApp e se as etapas do Pipeline têm evento escolhido.
 - **Este é o resultado de um TESTE de conexão.** O último resultado guardado veio do botão **Testar conexão**, e não de uma conversão de verdade. Por isso ele não mostra a saúde real do rastreamento. Logo abaixo você lê **O teste de conexão passou.** ou **O teste de conexão falhou.** Quando a Meta explica o motivo, ele aparece junto, com a data e a hora.
 - **A Meta recusou.** O teste não passou. Revise os dados colados. Se precisar de ajuda, abra **Detalhe técnico (para o suporte)** e envie essas informações ao suporte.
@@ -130,9 +252,9 @@ Em **Conexões**, o item **Rastreamento de Conversão** mostra um ponto verde qu
 
 ### Ver os testes dentro da Meta
 
-O campo **Código de evento de teste (opcional)** serve para acompanhar os testes pela própria Meta. Copie o código no Gerenciador de Eventos, cole nesse campo, clique em **Testar conexão** e depois em **Salvar**. Os eventos de teste aparecem na aba **Eventos de teste** da Meta.
+O campo **Código de evento de teste (opcional)** serve para acompanhar os testes pela própria Meta. Copie o código na aba **Eventos de teste** do Gerenciador de Eventos, cole nesse campo e clique em **Salvar**. Depois, clique em **Testar conexão** ou em **Testar conversão real**: o teste aparece na aba **Eventos de teste** da Meta.
 
-O campo abre vazio toda vez que você entra na tela. Cole o código de novo sempre que for testar.
+O código fica salvo junto com a configuração. As conversões de verdade saem sem esse código. A Meta pode trocar o código: se o teste não aparecer, copie o código atual, cole de novo e clique em **Salvar**.
 
 ## Perguntas frequentes
 
@@ -144,7 +266,7 @@ O campo abre vazio toda vez que você entra na tela. Cole o código de novo semp
     Confira três pontos: o rastreamento está **Ativo**, a etapa de destino tem um evento em **Conversão Meta:** e o lead chegou por anúncio com botão de WhatsApp.
   </Accordion>
   <Accordion title="A tela diz que nenhuma conversão chegou ao Meta. O que conferir?">
-    Confira duas coisas: as etapas do Pipeline têm evento escolhido em **Conversão Meta:** e os leads que avançaram chegaram por anúncio com botão de WhatsApp. Se nenhum lead de anúncio passou por essas etapas nos últimos dias, o aviso é esperado e sai sozinho no próximo envio. Se tudo estiver certo e o aviso continuar, clique em **Testar conexão** para checar o Pixel e a chave de acesso.
+    Confira duas coisas: as etapas do Pipeline têm evento escolhido em **Conversão Meta:** e os leads que avançaram chegaram por anúncio com botão de WhatsApp. Se nenhum lead de anúncio passou por essas etapas nos últimos dias, o aviso é esperado e sai sozinho no próximo envio. Se tudo estiver certo e o aviso continuar, clique em **Testar conexão** para checar o pixel e o token de envio.
   </Accordion>
   <Accordion title="O aviso de teste ficou na tela. O rastreamento está com problema?">
     Não necessariamente. Esse aviso mostra o resultado do último **Testar conexão**, que não representa a saúde real do rastreamento. Clique em **Limpar** para tirar o aviso e acompanhe os próximos envios de verdade.
@@ -152,11 +274,14 @@ O campo abre vazio toda vez que você entra na tela. Cole o código de novo semp
   <Accordion title="Mudei o nome de uma etapa. O evento continua?">
     Sim. A etapa continua enviando o mesmo evento. O CRM avisa para você conferir se o novo nome ainda combina com ele.
   </Accordion>
-  <Accordion title="Por que não consigo ver a chave de acesso que salvei?">
-    Por segurança, ela é gravada e nunca é exibida de novo. Se precisar mudar, clique em **Trocar** e cole uma nova.
+  <Accordion title="Por que não consigo ver o token que salvei?">
+    Por segurança, ele é gravado e nunca é exibido de novo. Se precisar mudar, clique em **Trocar** e cole um novo.
+  </Accordion>
+  <Accordion title="O botão Copiar instruções manda o meu token?">
+    Não. O texto copiado tem só o passo a passo, o endereço da página da Meta e o endereço deste artigo. Ele não leva o token nem dados da sua empresa.
   </Accordion>
   <Accordion title="Como paro de enviar conversões?">
-    Desligue a chave de ativação no quadro **Conversions API do Meta**. O texto muda para **Inativo** e o envio para na hora.
+    Desligue a chave de ativação no quadro **Conexão com a Meta (API de Conversões)**. O texto muda para **Inativo** e o envio para na hora.
   </Accordion>
 </AccordionGroup>
 
